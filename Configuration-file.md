@@ -53,6 +53,7 @@ Example :
       "objects": [ ]
    }
 ]
+```
 
 ## The "objects" array
 The **"objects"** array stores the graphical objects to show up in the tab : 
@@ -88,7 +89,7 @@ Example :
 ```
 
 ### The "text" object
-In addition to the standard properties, The **"text"** object can have the following properties :
+In addition to the standard properties, the **"text"** object can have the following properties :
 * "text": text shown (read-write by definition) : either a standard text, either "$property:xxxxx" to show up the "xxxxx" property of the Archi view.
 * "regexp": a regular expression that describe valid values (ex. "(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[012])/20\\d\d" for a date). If specified, correct values are printed in green and invalid values are printed in red. If no tooltip is explicitly provided, a standard tooltip message including the rexexp expression is generated.
 
@@ -106,8 +107,66 @@ Example :
 }
 ```
 
+### The "table" object
+In addition to the standard properties, the **"table"** object can have the following properties : 
+* "columns": array of column definitions, each of them being :
+ * "name": name of the column (text on the header line)
+ * "type": type of the column, can be one of : 
+    * "label" : on each line, the corresponding cell will be a read-only label
+    * "text" : on each line, the corresponding cell will be a read-write text
+    * "combo" : on each line, the corresponding cell will be a dropdown combo with valid values
+    * "check" : on each line, the corresponding cell will be a check box
+ * "values": array with valid values for combo and check types (ex. ["yes", "no"]
+ * "regexp": a regular expression that describe valid values (ex. "(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[012])/20\\d\d" for a date). If specified, correct values are printed in green and invalid values are printed in red. If no tooltip is explicitly provided, a standard tooltip message including the rexexp expression is generated.
+* "lines": array of line definition, each of them being : 
+ * "type": type of the line, can be one of : 
+    * "static" when you provide manual information
+    * "dynamic" when the array will be filled in with information from elements and relationships present in the view
+ * "values": array of values, one for each column. The values may be either a standard text or "$property:xxxxx" that will be replaced by the xxxxx property of the view (for static lines) or the element or relationship (for dynamic lines)
 
+Even if supported, mixing static and dynamic lines is not common as this will mean that view properties and component properties would be the same.
 
-
-"foreground": "200,200,200",
-"background": "30,30,30"
+### Table example
+```
+{
+   "type": "table",
+   "x": 5,
+   "y": 25,
+   "width": 350,
+   "height": 150,
+   "columns": [
+       {"name": "Document",        "type": "label"},
+       {"name": "Redacted",        "type": "combo",  "values": ["yes", "no"] },
+       {"name": "Checked",         "type": "combo",  "values": ["yes", "no"] },
+       {"name": "Presented",       "type": "check",  "values": ["yes", "no"] },
+       {"name": "Validated",  	   "type": "check",  "values": ["yes", "no"] },
+       {"name": "Validation date", "type": "text",   "tooltip": "Please enter a date (format dd/mm/yyyy)",  "regexp": "(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[012])/20\\d\d" }
+   ],
+   "lines": [
+      { "type": "static",
+        "values": ["Orientation letter",
+                   "$property:letter_redacted",
+                   "$property:letter_checked",
+                   "$property:letter_presented",
+                   "$property:letter_validated",
+                   "$property:letter_validation_date"]
+      },
+      { "type": "static",
+        "values": ["General Architecture Document",
+                   "$property:general_doc_redacted",
+                   "$property:general_doc_checked",
+                   "$property:general_doc_presented",
+                   "$property:general_doc_validated",
+                   "$property:general_doc_validation_date"]
+      },
+      { "type": "static",
+        "values": ["Detailed Architecture Document",
+                   "$property:detailed_doc_redacted",
+                   "$property:detailed_doc_checked",
+                   "$property:detailed_doc_presented",
+                   "$property:detailed_doc_validated",
+                   "$property:detailed_doc_validation_date"]
+      }
+   ]
+}
+```
