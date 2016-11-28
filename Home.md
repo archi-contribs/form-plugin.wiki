@@ -12,7 +12,6 @@ It allows to present the objects properties in forms to ease there filling-in.
  * combo : to provide a list of valid values
  * check : when binary valid versions (yes/no, true/false, ...)
  * tables : when the same properties apply to a serie of objects
-
 The forms are available by right-clicking (contect menu) on any Archi view.
 
 Please consult the other pages of the wiki for more information.
