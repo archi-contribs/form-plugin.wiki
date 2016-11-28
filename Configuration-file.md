@@ -128,6 +128,7 @@ In addition to the standard properties, the **"table"** object can have the foll
 Even if supported, mixing static and dynamic lines is not common as this will mean that view properties and component properties would be the same.
 
 ### Table example
+Example 1 (static lines) : 
 ```
 {
    "type": "table",
@@ -168,6 +169,41 @@ Even if supported, mixing static and dynamic lines is not common as this will me
                    "$property:detailed_doc_validated",
                    "$property:detailed_doc_validation_date"]
       }
+   ]
+}
+```
+
+Example 2 (dynamic lines) : 
+```
+{
+   "type": "table",
+   "x": 5,
+   "y": 55,
+   "width": 800,
+   "height": 200,
+   "columns": [
+      {"name": "Id",          "type": "label" },
+      {"name": "Name",	      "type": "label" },
+      {"name": "Type",	      "type": "label" },
+      {"name": "Application", "type": "text"  },
+      {"name": "Env",         "type": "text"  },
+      {"name": "IP address",  "type": "text",    "values": "^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$" },
+      {"name": "Back-up",     "type": "check",   "values": ["yes", "no"]  },
+      {"name": "Replicated",  "type": "check",   "values": ["yes", "no"]  },
+      {"name": "Archived",    "type": "check",   "values": ["yes", "no"]  },
+   ],
+   "lines": [
+	{ "type": "dynamic",
+          "values": ["$id",
+                     "$name",
+                     "$type",
+                     "$property:application",
+                     "$property:env",
+                     "$property:ip",
+                     "$property:backup",
+                     "$property:replicated",
+                     "$property:archived"],
+	}
    ]
 }
 ```
