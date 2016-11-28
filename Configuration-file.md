@@ -35,6 +35,7 @@ Example :
    ]
 }
 ```
+![archi_form_menu](https://cloud.githubusercontent.com/assets/9281982/20688290/8d437f74-b5c0-11e6-9218-5430c1dd93a6.png)
 
 ## The "tabs" array
 The **"tabs"** array stores the tabs definition : 
@@ -170,3 +171,4 @@ Even if supported, mixing static and dynamic lines is not common as this will me
    ]
 }
 ```
+![archi_form_tab](https://cloud.githubusercontent.com/assets/9281982/20688296/9046b1e6-b5c0-11e6-8933-78772c800495.png)
