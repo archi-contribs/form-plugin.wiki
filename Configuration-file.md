@@ -1,11 +1,15 @@
-# File name and localisation
-The configuration file is called **org.archicontribs.form.conf** and should be located in the following foder : 
+# Configuration file name and localisation
+The plugin uses a configuration file that describes its behaviour. This configuration file name and location is actually hardcoded. It is called **org.archicontribs.form.conf** and should be located in the following foder : 
 * Archi's **plugins** folder, next to the jar file when Archi is ran from its exe file
 * the Eclipse **workspace** when Archi is run from Ecipse
 
 
 # File content
-The **org.archicontribs.form.conf** is a **JSON** file that fully describes the content of the form. It must contain a root array called **"org.archicontribs.form"** that stores the forms definition : 
+The **org.archicontribs.form.conf** is a **JSON** file that fully describes the behaviour of the plugin.
+
+It can contains several forms descriptions.
+
+It must contain a root array called **"org.archicontribs.form"** that stores the forms definition : 
 * "name": the form name
 * "width": the form width in pixels (default = 850)
 * "height": the form height in pixels (default = 300)
