@@ -5,7 +5,7 @@ The plugin uses a configuration file that describes its behaviour. This configur
 
 
 # File content
-The **org.archicontribs.form.conf** is a **JSON** file that fully describes the behaviour of the plugin.`
+The **org.archicontribs.form.conf** is a **JSON** file that fully describes the behaviour of the plugin.
 
 The JSON schema is :
 ```
