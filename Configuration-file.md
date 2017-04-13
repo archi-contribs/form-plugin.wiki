@@ -5,18 +5,203 @@ The plugin uses a configuration file that describes its behaviour. This configur
 
 
 # File content
-The **org.archicontribs.form.conf** is a **JSON** file that fully describes the behaviour of the plugin.
+The **org.archicontribs.form.conf** is a **JSON** file that fully describes the behaviour of the plugin.`
 
-It can contains several forms descriptions.
+The JSON schema is :
+```
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "description": "Schema for the Archi form plugin's configuration file",
+    "properties": {
+        type": "object",
+        "org.archicontribs.form": {
+            "type": "array",
+            "description": "List of the forms",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "description": "Name of the form",
+                        "type": "string"
+                    },
+                    "background": {
+                        "description": "RGB values to define the background color of the form windows",
+                        "pattern": "\d, \d, \d",
+                        "type": "string"
+                    },
+                    "height": {
+                        "default": 600,
+                        "description": "Height of the form window in pixels",
+                        "exclusiveMaximum": false,
+                        "exclusiveMinimum": 0,
+                        "type": "integer"
+                    },
+                    "width": {
+                        "default": 850,
+                        "description": "Width of the form window in pixels",
+                        "exclusiveMaximum": false,
+                        "exclusiveMinimum": 0,
+                        "type": "integer"
+                    }
+                    "spacing": {
+                        "default": 4,
+                        "description": "Spacing between graphical objects in the form window in pixels",
+                        "exclusiveMaximum": false,
+                        "Minimum": 0,
+                        "type": "integer"
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "description": "List of tabs to create in the form window",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "description": "Name of the tab",
+                                    "default": "(no name)",
+                                    "type": "string"
+                                },
+                                "background": {
+                                    "description": "RGB values to define the background color of the tab",
+                                    "pattern": "\d, \d, \d",
+                                    "default": "240, 240, 240",
+                                    "type": "string"
+                                },
+                                "objects": {
+                                    "description": "List of the graphical objects to create in the tab",
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "type": "object",
+                                            "class": {
+                                                "description": "Class of the graphical object",
+                                                "oneOf": ["label", "table", "text"],
+                                                "type": "string"
+                                            },
+                                            "background": {
+                                                "description": "RGB values to define the background color of the graphical object",
+                                                "pattern": "\d, \d, \d",
+                                                "default": "240, 240, 240",
+                                                "type": "string"
+                                            },
+                                            "foreground": {
+                                                "description": "RGB values to define the foreground color of the graphical object",
+                                                "pattern": "\d, \d, \d",
+                                                "default": "0, 0, 0",
+                                                "type": "string"
+                                            },
+                                            "tooltip": {
+                                                "description": "Tooltip when the mouse stands above the graphical object",
+                                                "type": "string"
+                                            },
+                                            "regexp": {
+                                                "description": "Regexp to validate data entered in graphical objects of class text",
+                                                "type": "string"
+                                            },
+                                            "x": {
+                                                "default": 0,
+                                                "description": "The horizontal location of the graphical object on the tab in pixels",
+                                                "minimum": 0,
+                                                "type": "integer"
+                                            },
+                                            "y": {
+                                                "default": 0,
+                                                "description": "The vertical location of the graphical object on the tab in pixels",
+                                                "minimum": 0,
+                                                "type": "integer"
+                                            },
+                                            "width": {
+                                                "description": "Width of the graphical object in pixels",
+                                                "exclusiveMinimum": 0,
+                                                "type": "integer"
+                                            },
+                                            "height": {
+                                                "description": "Height of the graphical object in pixels",
+                                                "exclusiveMinimum": 0,
+                                                "type": "integer"
+                                            },
+                                            "value": {
+                                                "description": "The text content of the graphical object when class is label or text (can be a variable)",
+                                                "default": "",
+                                                "type": "string"
+                                            },
+                                            "columns": {
+                                                "description": "List of the columns of the graphical object when the class is table",
+                                                "type": "array",
+                                                "items": {
+                                                    "properties": {
+                                                        "type": "object",
+                                                        "class": {
+                                                            "description": "Class of the cells in table column",
+                                                            "oneOf": ["check", "combo", "label", "text"],
+                                                            "type": "string"
+                                                        },
+                                                        "tooltip": {
+                                                            "description": "Tooltip when the mouse stands above the table column",
+                                                            "type": "string"
+                                                        },
+                                                        "regexp": {
+                                                            "description": "Regexp to validate data entered in table columns of class text",
+                                                            "type": "string"
+                                                        },
+                                                        "width": {
+                                                            "description": "Width of the table column in pixels",
+                                                            "minimum": 0,
+                                                            "type": "integer"
+                                                        },
+                                                        "excelcellcolumn": {
+                                                            "description": "Excel column where to export table column content",
+                                                            "type": "string"
+                                                        },
+                                                        "excelcelltype": {
+                                                            "description": "Type of the Excel cells when data is exported",
+                                                            "oneOf": ["blank", "boolean", "formula", "numeric", "string"],
+                                                            "type": "string"
+                                                        },
+                                                        "exceldefault": {
+                                                            "description": "Value to insert in Excel cell in case table value is empty",
+                                                            "oneOf": ["blank", "zero"],
+                                                            "type": "string"
+                                                        },
+                                                }
+                                            },
+                                            "excelsheet": {
+                                                "description": "Name of the Excel sheet to export to",
+                                                "type": "string"
+                                            },
+                                            "excelcell": {
+                                                "description": "Excell Cell reference when the class is label or text",
+                                                "default": 0,
+                                                "minimum": 0,
+                                                "type": "integer"
+                                            }
+                                            "excelfirstline": {
+                                                "description": "Number of the first Excel row when the class is table",
+                                                "default": 0,
+                                                "minimum": 0,
+                                                "type": "integer"
+                                            }
+                                        },
+                                        "required": [ "class" ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": [ "name" ]
+            }
+        }
+    },
+    "required": [ "org.archicontribs.form" ]
+}
+```
 
-It must contain a root array called **"org.archicontribs.form"** that stores the forms definition : 
-* "name": the form name
-* "width": the form width in pixels (default = 850)
-* "height": the form height in pixels (default = 300)
-* "spacing": the default spacing between graphical components in pixel (default = 4)
-* "tabs": array of tabs objects
 
-Example : 
+# Example
+The following file will create two simple forms:
+* the first one is called "Form test 1" and will create a 800x300 yellow window
+* the second one is called "Form test 2" and will create a 500x200 blue window
 ```
 {
    "org.archicontribs.form": [
@@ -25,188 +210,28 @@ Example :
          "width": 800,
          "height": 300,
          "spacing": 4,
-         "tabs": [ ]
+         "background": "255, 255, 204",
+         "tabs" : [
+            {
+               "name": "Workflow",
+               "objects": [ ]
+            },
+            {
+               "name": "Implementation",
+               "objects": [ ]
+            }
+         ]
       },
       {
          "name": "Form test 2",
          "width": 500,
          "height": 200,
          "spacing": 2,
+         "background": "204, 229, 255",
          "tabs": [ ]
       }
    ]
 }
 ```
+The forms can then be accessed using a right click on any view of any Archi model.
 ![archi_form_menu](https://cloud.githubusercontent.com/assets/9281982/20688290/8d437f74-b5c0-11e6-9218-5430c1dd93a6.png)
-
-## The "tabs" array
-The **"tabs"** array stores the tabs definition : 
-* "name": the tab name
-* "objects": the graphical objects to show up in the tab
-
-Example : 
-```
-"tabs" : [
-   {
-      "name": "Workflow",
-      "objects": [ ]
-   },
-   {
-      "name": "Implementation",
-      "objects": [ ]
-   }
-]
-```
-
-## The "objects" array
-The **"objects"** array stores the graphical objects to show up in the tab : 
-* "type": type of the object, can be one of
- * "label": shows up a read-only label
- * "text": shows up a text field
- * "combo": shows up a combo bow with a list of valid values
- * "check": shows up a check box for binary values (yes/no, true/false, black.white, ...)
- * "table": shows up a table* "x": x coordinate of the object on the tab (number of pixels from the left border)
-* "y": y coordinate of the object on the tab (number of pixels from the top border)
-* "width": width of the object (in pixels)
-* "height": height of the object (in pixels)
-* "tooltip": message to show-up in the tooltip window when the cursor is located on the object
-
-### The "label" object
-In addition to the standard properties, The **"label"** object can have the following properties :
-* "text": text shown (read-only by definition) : either a standard text, either "$property:xxxxx" to show up the "xxxxx" property of the Archi view.
-* "foreground": the text color, specified in RGB (ex. "0,0,0")
-* "background": the background color, specified in RGB (ex. "255,255,255")
-
-Example : 
-```
-{
-   "type": "label",
-   "x": 50,
-   "y": 5,
-   "width": 50,
-   "height": 15,
-   "text": "Application name",
-   "foreground": "200,200,200",
-   "background": "30,30,30"
-}
-```
-
-### The "text" object
-In addition to the standard properties, the **"text"** object can have the following properties :
-* "text": text shown (read-write by definition) : either a standard text, either "$property:xxxxx" to show up the "xxxxx" property of the Archi view.
-* "regexp": a regular expression that describe valid values (ex. "(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[012])/20\\d\d" for a date). If specified, correct values are printed in green and invalid values are printed in red. If no tooltip is explicitly provided, a standard tooltip message including the rexexp expression is generated.
-
-Example : 
-```
-{
-   "type": "text",
-   "x": 110,
-   "y": 5,
-   "width": 150,
-   "height": 15,
-   "text": "$property:application_name",
-   "tooltip": "Please begin with an uppercase",
-   "regexp": "[A-Z].*"
-}
-```
-
-### The "table" object
-In addition to the standard properties, the **"table"** object can have the following properties : 
-* "columns": array of column definitions, each of them being :
- * "name": name of the column (text on the header line)
- * "type": type of the column, can be one of : 
-    * "label" : on each line, the corresponding cell will be a read-only label
-    * "text" : on each line, the corresponding cell will be a read-write text
-    * "combo" : on each line, the corresponding cell will be a dropdown combo with valid values
-    * "check" : on each line, the corresponding cell will be a check box
- * "values": array with valid values for combo and check types (ex. ["yes", "no"]
- * "regexp": a regular expression that describe valid values (ex. "(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[012])/20\\d\d" for a date). If specified, correct values are printed in green and invalid values are printed in red. If no tooltip is explicitly provided, a standard tooltip message including the rexexp expression is generated.
-* "lines": array of line definition, each of them being : 
- * "type": type of the line, can be one of : 
-    * "static" when you provide manual information
-    * "dynamic" when the array will be filled in with information from elements and relationships present in the view
- * "values": array of values, one for each column. The values may be either a standard text or "$property:xxxxx" that will be replaced by the xxxxx property of the view (for static lines) or the element or relationship (for dynamic lines)
-
-Even if supported, mixing static and dynamic lines is not common as this will mean that view properties and component properties would be the same.
-
-### Table example
-Example 1 (static lines) : 
-```
-{
-   "type": "table",
-   "x": 5,
-   "y": 25,
-   "width": 350,
-   "height": 150,
-   "columns": [
-       {"name": "Document",        "type": "label"},
-       {"name": "Redacted",        "type": "combo",  "values": ["yes", "no"] },
-       {"name": "Checked",         "type": "combo",  "values": ["yes", "no"] },
-       {"name": "Presented",       "type": "check",  "values": ["yes", "no"] },
-       {"name": "Validated",  	   "type": "check",  "values": ["yes", "no"] },
-       {"name": "Validation date", "type": "text",   "tooltip": "Please enter a date (format dd/mm/yyyy)",  "regexp": "(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[012])/20\\d\d" }
-   ],
-   "lines": [
-      { "type": "static",
-        "values": ["Orientation letter",
-                   "$property:letter_redacted",
-                   "$property:letter_checked",
-                   "$property:letter_presented",
-                   "$property:letter_validated",
-                   "$property:letter_validation_date"]
-      },
-      { "type": "static",
-        "values": ["General Architecture Document",
-                   "$property:general_doc_redacted",
-                   "$property:general_doc_checked",
-                   "$property:general_doc_presented",
-                   "$property:general_doc_validated",
-                   "$property:general_doc_validation_date"]
-      },
-      { "type": "static",
-        "values": ["Detailed Architecture Document",
-                   "$property:detailed_doc_redacted",
-                   "$property:detailed_doc_checked",
-                   "$property:detailed_doc_presented",
-                   "$property:detailed_doc_validated",
-                   "$property:detailed_doc_validation_date"]
-      }
-   ]
-}
-```
-
-Example 2 (dynamic lines) : 
-```
-{
-   "type": "table",
-   "x": 5,
-   "y": 55,
-   "width": 800,
-   "height": 200,
-   "columns": [
-      {"name": "Id",          "type": "label" },
-      {"name": "Name",	      "type": "label" },
-      {"name": "Type",	      "type": "label" },
-      {"name": "Application", "type": "text"  },
-      {"name": "Env",         "type": "text"  },
-      {"name": "IP address",  "type": "text",    "values": "^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$" },
-      {"name": "Back-up",     "type": "check",   "values": ["yes", "no"]  },
-      {"name": "Replicated",  "type": "check",   "values": ["yes", "no"]  },
-      {"name": "Archived",    "type": "check",   "values": ["yes", "no"]  },
-   ],
-   "lines": [
-	{ "type": "dynamic",
-          "values": ["$id",
-                     "$name",
-                     "$type",
-                     "$property:application",
-                     "$property:env",
-                     "$property:ip",
-                     "$property:backup",
-                     "$property:replicated",
-                     "$property:archived"],
-	}
-   ]
-}
-```
-![archi_form_tab](https://cloud.githubusercontent.com/assets/9281982/20688296/9046b1e6-b5c0-11e6-8933-78772c800495.png)
