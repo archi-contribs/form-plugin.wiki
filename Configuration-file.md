@@ -8,17 +8,14 @@ The plugin uses a configuration file that describes its behaviour. This configur
 The **org.archicontribs.form.conf** is a **JSON** file that fully describes the behaviour of the plugin.
 
 The JSON schema is :
-```javascript
+```json
 {
     "$schema": "http://json-schema.org/draft-04/schema#",
     "description": "Schema for the Archi form plugin's configuration file",
     "properties": {
-        type": "object",
         "org.archicontribs.form": {
-            "type": "array",
             "description": "List of the forms",
             "items": {
-                "type": "object",
                 "properties": {
                     "name": {
                         "description": "Name of the form",
@@ -26,32 +23,28 @@ The JSON schema is :
                     },
                     "background": {
                         "description": "RGB values to define the background color of the form windows",
-                        "pattern": "\d, \d, \d",
+                        "pattern": "\\d{1,3}, *\\d{1,3}, *\\d{1,3}",
                         "type": "string"
                     },
                     "height": {
                         "default": 600,
                         "description": "Height of the form window in pixels",
-                        "exclusiveMaximum": false,
-                        "exclusiveMinimum": 0,
-                        "type": "integer"
+                        "type": "integer",
+                        "minimum": 0
                     },
                     "width": {
                         "default": 850,
                         "description": "Width of the form window in pixels",
-                        "exclusiveMaximum": false,
-                        "exclusiveMinimum": 0,
-                        "type": "integer"
-                    }
+                        "type": "integer",
+                        "minimum": 0
+                    },
                     "spacing": {
                         "default": 4,
                         "description": "Spacing between graphical objects in the form window in pixels",
-                        "exclusiveMaximum": false,
-                        "Minimum": 0,
-                        "type": "integer"
+                        "type": "integer",
+                        "minimum": 0
                     },
                     "tabs": {
-                        "type": "array",
                         "description": "List of tabs to create in the form window",
                         "items": {
                             "type": "object",
@@ -63,30 +56,28 @@ The JSON schema is :
                                 },
                                 "background": {
                                     "description": "RGB values to define the background color of the tab",
-                                    "pattern": "\d, \d, \d",
+                                    "pattern": "\\d{1,3}, *\\d{1,3}, *\\d{1,3}",
                                     "default": "240, 240, 240",
                                     "type": "string"
                                 },
                                 "objects": {
                                     "description": "List of the graphical objects to create in the tab",
-                                    "type": "array",
                                     "items": {
                                         "properties": {
-                                            "type": "object",
                                             "class": {
                                                 "description": "Class of the graphical object",
-                                                "oneOf": ["label", "table", "text"],
+                                                "enum": ["label", "table", "text"],
                                                 "type": "string"
                                             },
                                             "background": {
                                                 "description": "RGB values to define the background color of the graphical object",
-                                                "pattern": "\d, \d, \d",
+                                                "pattern": "\\d{1,3}, *\\d{1,3}, *\\d{1,3}",
                                                 "default": "240, 240, 240",
                                                 "type": "string"
                                             },
                                             "foreground": {
                                                 "description": "RGB values to define the foreground color of the graphical object",
-                                                "pattern": "\d, \d, \d",
+                                                "pattern": "\\d{1,3}, *\\d{1,3}, *\\d{1,3}",
                                                 "default": "0, 0, 0",
                                                 "type": "string"
                                             },
@@ -101,24 +92,24 @@ The JSON schema is :
                                             "x": {
                                                 "default": 0,
                                                 "description": "The horizontal location of the graphical object on the tab in pixels",
-                                                "minimum": 0,
-                                                "type": "integer"
+                                            "type": "integer",
+                                            "minimum": 0
                                             },
                                             "y": {
                                                 "default": 0,
                                                 "description": "The vertical location of the graphical object on the tab in pixels",
-                                                "minimum": 0,
-                                                "type": "integer"
+                                                "type": "integer",
+                                                "minimum": 0
                                             },
                                             "width": {
                                                 "description": "Width of the graphical object in pixels",
-                                                "exclusiveMinimum": 0,
-                                                "type": "integer"
+                                                "type": "integer",
+                                                "minimum": 0
                                             },
                                             "height": {
                                                 "description": "Height of the graphical object in pixels",
-                                                "exclusiveMinimum": 0,
-                                                "type": "integer"
+                                                "type": "integer",
+                                                "minimum": 0
                                             },
                                             "value": {
                                                 "description": "The text content of the graphical object when class is label or text (can be a variable)",
@@ -127,13 +118,11 @@ The JSON schema is :
                                             },
                                             "columns": {
                                                 "description": "List of the columns of the graphical object when the class is table",
-                                                "type": "array",
                                                 "items": {
                                                     "properties": {
-                                                        "type": "object",
                                                         "class": {
                                                             "description": "Class of the cells in table column",
-                                                            "oneOf": ["check", "combo", "label", "text"],
+                                                            "enum": ["check", "combo", "label", "text"],
                                                             "type": "string"
                                                         },
                                                         "tooltip": {
@@ -146,8 +135,8 @@ The JSON schema is :
                                                         },
                                                         "width": {
                                                             "description": "Width of the table column in pixels",
-                                                            "minimum": 0,
-                                                            "type": "integer"
+                                                            "type": "integer",
+                                                            "minimum": 0
                                                         },
                                                         "excelcellcolumn": {
                                                             "description": "Excel column where to export table column content",
@@ -155,15 +144,67 @@ The JSON schema is :
                                                         },
                                                         "excelcelltype": {
                                                             "description": "Type of the Excel cells when data is exported",
-                                                            "oneOf": ["blank", "boolean", "formula", "numeric", "string"],
+                                                            "enum": ["blank", "boolean", "formula", "numeric", "string"],
                                                             "type": "string"
                                                         },
                                                         "exceldefault": {
                                                             "description": "Value to insert in Excel cell in case table value is empty",
-                                                            "oneOf": ["blank", "zero"],
+                                                            "enum": ["blank", "zero"],
                                                             "type": "string"
                                                         },
-                                                }
+                                                    }
+                                                },
+                                                "required": [ "class" ],
+                                                "type": "array"
+                                            },
+                                            "lines": {
+                                                "items": {
+                                                    "properties": {
+                                                        "category": {
+                                                            "description": "Category of the lines to insert in the table",
+                                                            "enum": ["static", "dynamic"],
+                                                            "type": "string"
+                                                        },
+                                                        "values": {
+                                                            "description": "Values of each cell",
+                                                            "type": "array"
+                                                        },
+                                                        "filter": {
+                                                            "properties": {
+                                                                "genre": {
+                                                                    "description": "genre of the filter",
+                                                                    "enum": [ "OR", "AND" ],
+                                                                    "default": "AND",
+                                                                    "type": "string"
+                                                                },
+                                                                "tests": {
+                                                                    "items" : {
+                                                                        "properties": {
+                                                                            "attibute": {
+                                                                                "description": "value to test (can be a variable)",
+                                                                                "type": "string"
+                                                                            },
+                                                                            "operation": {
+                                                                                "description": "Operation of the test",
+                                                                                "enum": [ "exists", "equals", "iequals", "matches" ],
+                                                                                "type": "string"
+                                                                            },
+                                                                            "value": {
+                                                                                "type": "string"
+                                                                            },
+                                                                        },
+                                                                        "required": [ "attribute", "operation" ],
+                                                                        "type": "object"
+                                                                    },
+                                                                    "type": "array"
+                                                                }
+                                                            },
+                                                            "type": "object"
+                                                        }
+                                                    }
+                                                },
+                                                "type": "array",
+                                                "required": [ "category", "values" ]
                                             },
                                             "excelsheet": {
                                                 "description": "Name of the Excel sheet to export to",
@@ -172,65 +213,34 @@ The JSON schema is :
                                             "excelcell": {
                                                 "description": "Excell Cell reference when the class is label or text",
                                                 "default": 0,
-                                                "minimum": 0,
-                                                "type": "integer"
-                                            }
+                                                "type": "integer",
+                                                "minimum": 0
+                                            },
                                             "excelfirstline": {
                                                 "description": "Number of the first Excel row when the class is table",
                                                 "default": 0,
-                                                "minimum": 0,
-                                                "type": "integer"
+                                                "type": "integer",
+                                                "minimum": 0
                                             }
                                         },
+                                        "type": "object",
                                         "required": [ "class" ]
-                                    }
+                                    },
+                                    "type": "array"
                                 }
                             }
-                        }
+                        },
+                        "type": "array"
                     }
                 },
+                "type": "object",
                 "required": [ "name" ]
-            }
-        }
-    },
-    "required": [ "org.archicontribs.form" ]
-}
-```
-
-
-# Example
-The following file will create two simple forms:
-* the first one is called "Form test 1" and will create a 800x300 yellow window
-* the second one is called "Form test 2" and will create a 500x200 blue window
-```
-{
-   "org.archicontribs.form": [
-      {
-         "name": "Form test 1",
-         "width": 800,
-         "height": 300,
-         "spacing": 4,
-         "background": "255, 255, 204",
-         "tabs" : [
-            {
-               "name": "Workflow",
-               "objects": [ ]
             },
-            {
-               "name": "Implementation",
-               "objects": [ ]
-            }
-         ]
-      },
-      {
-         "name": "Form test 2",
-         "width": 500,
-         "height": 200,
-         "spacing": 2,
-         "background": "204, 229, 255",
-         "tabs": [ ]
-      }
-   ]
+            "type": "array"
+        },
+    },
+    "required": [ "org.archicontribs.form" ],
+    "type": "object"
 }
 ```
 The forms can then be accessed using a right click on any view of any Archi model.
