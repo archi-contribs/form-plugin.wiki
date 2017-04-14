@@ -1,6 +1,6 @@
 In case of error, it may be useful to generate a log file.
 
-Go to Archi preferences (Edit menu -> Preferences) and select the "form plugin" section. If this section does not exist, this means that the plugin is not recognized by Archi (please refer to installation page).
+Go to Archi preferences (Edit menu -> Preferences) and select the "form plugin" section. If this section does not exist, this means that the plugin is not recognized by Archi (please refer to [installation page](https://github.com/archi-contribs/form-plugin/wiki/Plugin-installation)).
 
 ![preferences window](https://cloud.githubusercontent.com/assets/9281982/25044292/38cfbbca-2126-11e7-8167-67301319b804.png)
 
