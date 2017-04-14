@@ -151,7 +151,7 @@ It can be validated against the following schema:
                               "description": "Value to insert in Excel cell in case table value is empty",
                               "enum": ["blank", "zero"],
                               "type": "string"
-                            },
+                            }
                           }
                         },
                         "required": [ "class" ],
