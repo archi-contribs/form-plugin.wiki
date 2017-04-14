@@ -191,7 +191,7 @@ It can be validated against the following schema:
                                       },
                                       "value": {
                                         "type": "string"
-                                      },
+                                      }
                                     },
                                     "required": [ "attribute", "operation" ],
                                     "type": "object"
@@ -237,7 +237,7 @@ It can be validated against the following schema:
         "required": [ "name" ]
       },
       "type": "array"
-    },
+    }
   },
   "required": [ "org.archicontribs.form" ],
   "type": "object"
