@@ -6,4 +6,4 @@ Download the latest **org.archicontribs.form_xxx.jar** file and copy the file in
 
 In the same folder, create a file called "**org.archicontribs.form.conf** as described in the wiki page [config file part 1 : presentation](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-1:-presentation).
 
-You may download the **org.archicontribs.form.conf** file as well. It may not fulfill your needs but it implements quite the whole plugin functionalities and therefore may be a good start point.
+You may also download the **org.archicontribs.form.conf** file. It may not fulfill your needs but it implements quite the whole plugin functionalities and therefore may be a good start point.
