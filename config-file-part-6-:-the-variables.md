@@ -1,10 +1,10 @@
 # literals vs variables
 Graphical objects can show up:
-* literals: any text that doesn't start with a dollar sign
+* **literals**: any text that doesn't start with a dollar sign
 ```
 "value" = "this is a literal"
 ```
-* variables: start with a dollar sign.
+* **variables**: start with a dollar sign.
 ```
 "value" = "$documentation"
 ```
@@ -16,14 +16,14 @@ Variables allow to access information about an Archi component:
 
 The supported variables are:
 * Read only variables
-  - "$id": internal id of the Archi component
-  - "$class": class of the Archi component (node, business function, application process, etc ...)
-  - "$name": the name of the Archi component
+  - **$id**: internal id of the Archi component
+  - **$class**: class of the Archi component (node, business function, application process, etc ...)
+  - **$name**: the name of the Archi component
 * Editable variables
-  - "$documentation": the documentation of the Archi component
-  - "$property:propname": the property "__propname__" of the Archi component
+  - **$documentation**: the documentation of the Archi component
+  - **$property:propname**: the property "__propname__" of the Archi component
 
 * variable scope
 It is possible to change the scope of a variable:
-* "$view:$var": force the access to the variable "$var" of the view even if used in a dynamic table line
-* "$model:$var": force the access to the variable "$var" of the model
+* **$view:$var**: force the access to the variable __$var__ of the view even if used in a dynamic table line
+* **$model:$var**: force the access to the variable __$var__ of the model
