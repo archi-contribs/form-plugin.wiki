@@ -26,4 +26,4 @@ and the following property must be provided in the "column" sections:
    - blank: the cell will be blanked
    - zero: the cell will contain a 0 in numeric cells, an empty string in string and formula cells and false in boolean cells
 
-For example, 
+If an Excel property is declared in any graphical object, then the "export to Excel" button will be shown up. else, the button will be hidden.
