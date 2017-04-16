@@ -17,7 +17,7 @@ Static tables are the simpler to understand : the configuration file lists, one 
 The following example create a table with 4 columns (one label, one combo, one check button and one text field) and 3 static lines:
 ```json
 {
-  "type": "table",
+  "class": "table",
   "x": 5,
   "y": 25,
   "width": 550,
@@ -56,3 +56,57 @@ The following example create a table with 4 columns (one label, one combo, one c
 
 ### dynamic tables
 Dynamic tables are tables where the lines are dynamically added using the elements and relationships in the view.
+
+It is possible to limit the elements and relationships added in the table using a **filter** property:
+* genre [string]: must be "AND" or "OR":
+  * in AND mode: the element or relationship is added in the table if all the tests are true
+  * in OR mode, the element or relationship is added in the table if one of the tests is true
+* tests [array]: the tests to run against the elements and relationships
+  * attribute [string]: variable to test (cf. [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables)
+  * value [string]: value that the attribute must have
+  * operation [string]: operation to compare the attribute against the value. Must be one of the following:
+    - equals: test the equality between the attribute and the value (case sensitive)
+    - iequals: test the equality between the attribute and the value (case insensitive)
+    - exists: test is the attribute exists and is not null
+    - matches: test if the attribute matches the regexp specified in the value.
+
+In the following example, a table is created with 8 columns (3 labels, 2 text fields, 2 combo and 1 check button). The lines are filled with nodes and devices in the view:
+```json
+{
+  "type": "table",
+  "x": 5,
+  "y": 55,
+  "width": 3000,
+  "height": 200,
+  "columns": [
+    {"name": "ID",                "type": "label" },
+    {"name": "Name",              "type": "label" },
+    {"name": "Type",              "type": "label" },
+    {"name": "Application",       "type": "text"  },
+    {"name": "Environment",       "type": "combo", "values": ["P", "R", "T", "E", "D"] },
+    {"name": "PRA",               "type": "check" },
+    {"name": "Datacenter",        "type": "combo", "values": ["DC 1", "DC 2", "DC 3", "DC 3"] },
+    {"name": "IP address",        "type": "text", "values": "^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$"}
+  ],
+  "lines": [
+    { "type": "dynamic",
+      "values": [ "$id",
+                  "$name",
+                  "$type",
+                  "$property:application",
+                  "$property:env",
+                  "$property:pra",
+                  "$property:dc",
+                  "$property:ip"
+      ],
+      "filter": {
+        "genre": "OR",
+        "tests": [
+           { "attribute": "$class", "operation": "equals", "value": "Device" },
+           { "attribute": "$class", "operation": "equals", "value": "Node" }
+        ]
+      }
+    }
+  ]
+}
+```
