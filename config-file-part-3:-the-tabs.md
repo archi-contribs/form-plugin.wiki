@@ -1,10 +1,10 @@
 Each form is compound of tabs (at lease one) that will show up the graphical objects.
 
 Each tab might have the following properties (case insensitive):
-* name [string]: name of the tab (default: "(no name)")
-* background [string]: color of the form window backgroung in RGB comma separated format (default: "240, 240, 240")
-* tooltip [string]: text shown up when you hover the object with your mouse
-* objects [array]: list of the graphical objects to show up
+* **name** [string]: name of the tab (default: "(no name)")
+* **background** [string]: color of the form window backgroung in RGB comma separated format (default: "240, 240, 240")
+* **tooltip** [string]: text shown up when you hover the object with your mouse
+* **objects** [array]: list of the graphical objects to show up
 
 For example, the following configuration file will create a 800x400 form called "Form test" that has got two tabs:
 - the first one called "General" and yellow colored
