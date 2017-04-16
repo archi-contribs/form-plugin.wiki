@@ -4,7 +4,7 @@ Go to Archi preferences (Edit menu -> Preferences) and select the "form plugin" 
 
 ![preferences window](https://cloud.githubusercontent.com/assets/9281982/25044292/38cfbbca-2126-11e7-8167-67301319b804.png)
 
-Two modes are availeble:
+Two modes are available:
 * Simple mode
 In this mode, you only have to select the level of details you require and the log file name. The logs are then sent to the console and to the log file you selected.
 Please be aware that debug and trace levels may have a performance impact on the plugin.
