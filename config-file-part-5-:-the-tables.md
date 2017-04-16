@@ -9,7 +9,7 @@ In addition of the standard properties, the table object must have the following
   * values [array]: (for combo and check only) allow to specify the valid values
 * lines [array]: describe the table lines:
   * type [string]: must be "static" or "dynamic"
-  * values [array]: one literal or variable per column
+  * values [array]: one literal or variable per column (cf. [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables))
 
 ### static tables
 Static tables are the simpler to understand : the configuration file lists, one by one, all the lines.
@@ -62,7 +62,7 @@ It is possible to limit the elements and relationships added in the table using 
   * in AND mode: the element or relationship is added in the table if all the tests are true
   * in OR mode, the element or relationship is added in the table if one of the tests is true
 * tests [array]: the tests to run against the elements and relationships
-  * attribute [string]: variable to test (cf. [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables)
+  * attribute [string]: variable to test
   * value [string]: value that the attribute must have
   * operation [string]: operation to compare the attribute against the value. Must be one of the following:
     - equals: test the equality between the attribute and the value (case sensitive)
