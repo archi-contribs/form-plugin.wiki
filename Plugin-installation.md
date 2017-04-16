@@ -1,4 +1,4 @@
-Download the latest **org.archicontribs.form.jar** file and copy the file into the Archi plugins folder:
+Download the latest **org.archicontribs.form_xxx.jar** file and copy the file into the Archi plugins folder:
    - C:\Program Files\Archi\plugins (Windows 32 bit)
    - C:\Program Files (x86)\Archi\plugins (Windows 64 bit)
 
