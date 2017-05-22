@@ -6,7 +6,7 @@ It allows to present the objects properties in forms to ease there filling-in.
 * It takes a configuration file to know how to present the forms
 * No need to know programming to create the forms, just to edit the configuration file (JSON)
 * Each form is split in tabs to organise data
-* Properties can be shown in the following objects
+* Properties can be shown in the following controls:
   * label : to show read-only values
   * text : to allow values edition
   * combo : to provide a list of valid values
