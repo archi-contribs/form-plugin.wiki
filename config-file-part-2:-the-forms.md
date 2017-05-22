@@ -1,29 +1,42 @@
 The configuration file starts with a "org.archicontribs.form" array that describe the forms to create. Each form can be parameterized using the following properties (case insensitive):
-* **Name** [string]: name of the form. This property is mandatory.
+* **Name** [string]: name of the form. This property is mandatory and can include variables.
 * **width** [integer]: width (in pixels) of the form window (default: 850)
 * **height** [integer]: height (in pixels) of the form window (default: 600)
 * **background** [string]: color of the form window backgroung in RGB comma separated format (default: "240, 240, 240")
 * **spacing** [integer]: space in pixels between the form border and the graphical objects in the form window (default: 4)
-* **tabs** [array]: list of the tabs to create
+* **buttonWidth** [integer]: width of the Ok, Cancel and Export buttons (default: 90)
+* **buttonHeight** [integer]: height of the Ok, Cancel and Export buttons (default: 25)
+* **buttonOk** [string]: text of the Ok button (default: "Ok")
+* **buttonCancel** [string]: text of the Cancel button (default: "Cancel")
+* **buttonExport** [string]: text of the Export button (default: "Export to Excel")
+* **refers** [string]: indicates to which component the form refers to (default: "selected"):
+  * **selected" : the form refers to any selected object in the view. In this case, the number of menu entries is limited to 5 per form.
+  * **view**: the form refers to the view itself. In this case, only one menu entry is shown per form even if several objects are selected in the view.
+  * **model**: the form refers to the model. In this case, only one menu entry is shown per form even if several objects are selected in the view.
+* **filter** [array]: allow to filter the objects the form applies to
+* **tabs** [array]: list of the tabs to create (at least, one tab must be created)
 
-As an exemple, the following file creates two empty forms called "Form test 1" and "Form test 2":
+As an example, the following file creates two empty forms with the same name. The first one will apply to the selected objects in the view (if any), and the second one will apply to the view itself:
 ```json
 {
+    "version": 2,
     "org.archicontribs.form": [
         {
-            "name": "Form test 1",
+            "name": "Form test 1 for ${class) ${name}",
             "width": 800,
             "height": 600,
             "spacing": 4,
             "background": "255, 255, 255",
+            "refers": "selected",
             "tabs": []
         },
         {
-            "name": "Form test 2",
+            "name": "Form test 2 for ${class) ${name}",
             "width": 500,
             "height": 200,
             "spacing": 2,
             "background": "200, 200, 200",
+            "refers": "view",
             "tabs": []
         }
     ]
