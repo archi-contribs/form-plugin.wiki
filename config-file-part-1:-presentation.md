@@ -25,6 +25,57 @@ It can be validated against the following schema:
             "description": "Name of the form",
             "type": "string"
           },
+          "refers": {
+            "description": "Archi object the forms refers to",
+            "enum": [
+              "selected",
+              "view",
+              "model"
+            ],
+            "type": "string"
+          },
+          "filter": {
+            "properties": {
+              "genre": {
+                 "description": "genre of the filter",
+                 "enum": [
+                   "OR",
+                   "AND"
+                 ],
+                 "default": "AND",
+                 "type": "string"
+               },
+               "tests": {
+                 "items": {
+                    "properties": {
+                       "attibute": {
+                         "description": "value to test (can be a variable)",
+                           "type": "string"
+                       },
+                       "operation": {
+                         "description": "Operation of the test",
+                           "enum": [
+                             "exists",
+                             "equals",
+                             "iequals",
+                             "matches"
+                           ],
+                           "type": "string"
+                       },
+                       "value": {
+                         "type": "string"
+                       }
+                    },
+                    "required": [
+                      "attribute",
+                      "operation"
+                    ],
+                    "type": "object"
+                 },
+                 "type": "array"
+              },
+            },
+          },
           "background": {
             "description": "RGB values to define the background color of the form window",
             "pattern": "\\d{1,3}, *\\d{1,3}, *\\d{1,3}",
