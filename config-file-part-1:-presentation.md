@@ -1,7 +1,7 @@
 # Configuration file name and localisation
 The plugin uses a configuration file that describes its behaviour. This configuration file name and location is actually hardcoded. It is called **org.archicontribs.form.conf** and should be located in the following foder : 
 * Archi's **plugins** folder, next to the jar file when Archi is ran from its exe file
-* the Eclipse **workspace** when Archi is run from Ecipse
+* the Eclipse **workspace** when Archi is run from Eclipse
 
 
 # File content
@@ -13,6 +13,10 @@ It can be validated against the following schema:
   "$schema": "http://json-schema.org/draft-04/schema#",
   "description": "Schema for the Archi form plugin's configuration file",
   "properties": {
+    "version": {
+      "description": "Version of the file structure",
+      "type": "integer"
+    },
     "org.archicontribs.form": {
       "description": "List of the forms",
       "items": {
@@ -22,7 +26,7 @@ It can be validated against the following schema:
             "type": "string"
           },
           "background": {
-            "description": "RGB values to define the background color of the form windows",
+            "description": "RGB values to define the background color of the form window",
             "pattern": "\\d{1,3}, *\\d{1,3}, *\\d{1,3}",
             "type": "string"
           },
@@ -44,6 +48,33 @@ It can be validated against the following schema:
             "type": "integer",
             "minimum": 0
           },
+          "buttonWidth": {
+            "default": 90,
+            "description": "Width of the Ok, Cancel and Export buttons",
+            "type": "integer",
+            "minimum": 0
+          },
+          "buttonHeight": {
+            "default": 25,
+            "description": "Height of the Ok, Cancel and Export buttons",
+            "type": "integer",
+            "minimum": 0
+          },
+          "buttonOk": {
+            "default": "Ok",
+            "description": "Label of the Ok button",
+            "type": "string"
+          },
+          "buttonCancel": {
+            "default": "Cancel",
+            "description": "Label of the Cancel button",
+            "type": "string"
+          },
+          "buttonExport": {
+            "default": "Export to Excel",
+            "description": "Label of the Export button",
+            "type": "string"
+          },
           "tabs": {
             "description": "List of tabs to create in the form window",
             "items": {
@@ -60,69 +91,121 @@ It can be validated against the following schema:
                   "default": "240, 240, 240",
                   "type": "string"
                 },
-                "objects": {
-                  "description": "List of the graphical objects to create in the tab",
+                "controls": {
+                  "description": "List of the controls to create in the tab",
                   "items": {
                     "properties": {
                       "class": {
-                        "description": "Class of the graphical object",
-                        "enum": ["label", "table", "text"],
+                        "description": "Class of the control",
+                        "enum": [
+                          "check",
+                          "combo",
+                          "label",
+                          "table",
+                          "text"
+                        ],
                         "type": "string"
                       },
                       "background": {
-                        "description": "RGB values to define the background color of the graphical object",
+                        "description": "RGB values to define the background color of the control",
                         "pattern": "\\d{1,3}, *\\d{1,3}, *\\d{1,3}",
                         "default": "240, 240, 240",
                         "type": "string"
                       },
                       "foreground": {
-                        "description": "RGB values to define the foreground color of the graphical object",
+                        "description": "RGB values to define the foreground color of the control",
                         "pattern": "\\d{1,3}, *\\d{1,3}, *\\d{1,3}",
                         "default": "0, 0, 0",
                         "type": "string"
                       },
                       "tooltip": {
-                        "description": "Tooltip when the mouse stands above the graphical object",
+                        "description": "Tooltip when the mouse stands above the control",
                         "type": "string"
                       },
                       "regexp": {
-                        "description": "Regexp to validate data entered in graphical objects of class text",
+                        "description": "Regexp to validate data entered => in text controls only",
                         "type": "string"
                       },
                       "x": {
                         "default": 0,
-                        "description": "The horizontal location of the graphical object on the tab in pixels",
-                      "type": "integer",
-                      "minimum": 0
+                        "description": "The horizontal location of the control on the tab in pixels",
+                        "type": "integer",
+                        "minimum": 0
                       },
                       "y": {
                         "default": 0,
-                        "description": "The vertical location of the graphical object on the tab in pixels",
+                        "description": "The vertical location of the control on the tab in pixels",
                         "type": "integer",
                         "minimum": 0
                       },
                       "width": {
-                        "description": "Width of the graphical object in pixels",
+                        "description": "Width of the control in pixels",
                         "type": "integer",
                         "minimum": 0
                       },
                       "height": {
-                        "description": "Height of the graphical object in pixels",
+                        "description": "Height of the control in pixels",
                         "type": "integer",
                         "minimum": 0
                       },
-                      "value": {
-                        "description": "The text content of the graphical object when class is label or text (can be a variable)",
+                      "text": {
+                        "description": "The text content of the control => when class is label only <= can contain variables",
                         "default": "",
                         "type": "string"
                       },
+                      "variable": {
+                        "description": "the variable to get the content from and to save the content to => when class is check, combo, or text",
+                        "type": "string"
+                      },
+                      "default": {
+                        "description": "default value to set in the control's text => when class is check, combo, or text",
+                        "type": "string"
+                      },
+                      "whenEmpty": {
+                        "description": "Action to do when the value is empty => when class is check, combo,  or text",
+                        "enum": [
+                          "ignore",
+                          "create",
+                          "delete"
+                        ]
+                      },
+                      "excelSheet": {
+                        "description": "Name of the Excel sheet where the content should be exported",
+                        "type": "string"
+                      },
+                      "excelCell": {
+                        "description": "Name of the Excel cell where the content should be exported",
+                        "type": "string"
+                      },
+                      "excelCellType": {
+                        "description": "Type of the Excel cell where the content should be exported",
+                        "enum": [
+                          "numeric",
+                          "string",
+                          "boolean",
+                          "formula",
+                          "blank"
+                        ]
+                      },
+                      "excelCellType": {
+                        "description": "Type of cell in case the value is empty (blank means an existing blank cell, zero means that we delete the cell if one exists)",
+                        "enum": [
+                          "blank",
+                          "zero"
+                        ]
+                      },
                       "columns": {
-                        "description": "List of the columns of the graphical object when the class is table",
+                        "description": "List of the columns of the control when the class is table",
                         "items": {
                           "properties": {
                             "class": {
                               "description": "Class of the cells in table column",
-                              "enum": ["check", "combo", "label", "text"],
+                              "enum": [
+                                "check",
+                                "combo",
+                                "label",
+                                "text"
+                              ],
                               "type": "string"
                             },
                             "tooltip": {
@@ -144,41 +227,55 @@ It can be validated against the following schema:
                             },
                             "excelcelltype": {
                               "description": "Type of the Excel cells when data is exported",
-                              "enum": ["blank", "boolean", "formula", "numeric", "string"],
+                              "enum": [
+                                "blank",
+                                "boolean",
+                                "formula",
+                                "numeric",
+                                "string"
+                              ],
                               "type": "string"
                             },
                             "exceldefault": {
-                              "description": "Value to insert in Excel cell in case table value is empty",
-                              "enum": ["blank", "zero"],
+                              "description": "Type of cell in case the value is empty (blank means an existing blank cell, zero means that we delete the cell if one exists)",
+                              "enum": [
+                                "blank",
+                                "zero"
+                              ],
                               "type": "string"
                             }
                           }
                         },
-                        "required": [ "class" ],
+                        "required": [
+                          "class"
+                        ],
                         "type": "array"
                       },
                       "lines": {
                         "items": {
                           "properties": {
-                            "category": {
-                              "description": "Category of the lines to insert in the table",
-                              "enum": ["static", "dynamic"],
-                              "type": "string"
+                            "generate": {
+                              "description": "Indicates if lines must be generated using the object children",
+                              "type": "boolean",
+                              "default": false
                             },
-                            "values": {
-                              "description": "Values of each cell",
+                            "cells": {
+                              "description": "Values of each cell, can contain variables",
                               "type": "array"
                             },
                             "filter": {
                               "properties": {
                                 "genre": {
                                   "description": "genre of the filter",
-                                  "enum": [ "OR", "AND" ],
+                                  "enum": [
+                                    "OR",
+                                    "AND"
+                                  ],
                                   "default": "AND",
                                   "type": "string"
                                 },
                                 "tests": {
-                                  "items" : {
+                                  "items": {
                                     "properties": {
                                       "attibute": {
                                         "description": "value to test (can be a variable)",
@@ -186,14 +283,22 @@ It can be validated against the following schema:
                                       },
                                       "operation": {
                                         "description": "Operation of the test",
-                                        "enum": [ "exists", "equals", "iequals", "matches" ],
+                                        "enum": [
+                                          "exists",
+                                          "equals",
+                                          "iequals",
+                                          "matches"
+                                        ],
                                         "type": "string"
                                       },
                                       "value": {
                                         "type": "string"
                                       }
                                     },
-                                    "required": [ "attribute", "operation" ],
+                                    "required": [
+                                      "attribute",
+                                      "operation"
+                                    ],
                                     "type": "object"
                                   },
                                   "type": "array"
@@ -204,7 +309,10 @@ It can be validated against the following schema:
                           }
                         },
                         "type": "array",
-                        "required": [ "category", "values" ]
+                        "required": [
+                          "category",
+                          "values"
+                        ]
                       },
                       "excelsheet": {
                         "description": "Name of the Excel sheet to export to",
@@ -224,7 +332,9 @@ It can be validated against the following schema:
                       }
                     },
                     "type": "object",
-                    "required": [ "class" ]
+                    "required": [
+                      "class"
+                    ]
                   },
                   "type": "array"
                 }
@@ -234,12 +344,17 @@ It can be validated against the following schema:
           }
         },
         "type": "object",
-        "required": [ "name" ]
+        "required": [
+          "name"
+        ]
       },
       "type": "array"
     }
   },
-  "required": [ "org.archicontribs.form" ],
+  "required": [
+    "version",
+    "org.archicontribs.form"
+  ],
   "type": "object"
 }
 ```
