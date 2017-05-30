@@ -24,27 +24,29 @@ Each form can be parameterized using the following properties (case insensitive)
 * **tabs** [array]: list of the tabs to create. At least, one tab must be created (please refer to ["config file part 3: the tabs"](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-3:-the-tabs) for more details)
 
 # Example
-As an example, the following file creates two empty forms with the same name. The first one will apply to the selected objects in the view (if any), and the second one will apply to the view itself:
+As an example, the following file creates two empty forms with the same name. The first one will apply to the view where the right-click took place, and the second one will apply to the selected objects in theview (if any):
+
 ```json
 {
     "version": 2,
     "org.archicontribs.form": [
         {
-            "name": "Form test 1 for ${class) ${name}",
+            "name": "Form test for ${class) \"${name}\"",
+            "width": 900,
+            "height": 400,
+            "spacing": 4,
+            "background": "250, 250, 250",
+            "refers": "view",
+            "whenEmpty": "ignore",
+            "tabs": []
+        },
+        {
+            "name": "Form test for ${class) \"${name}\"",
             "width": 800,
             "height": 600,
             "spacing": 4,
             "background": "255, 255, 255",
             "refers": "selected",
-            "tabs": []
-        },
-        {
-            "name": "Form test 2 for ${class) ${name}",
-            "width": 500,
-            "height": 200,
-            "spacing": 2,
-            "background": "200, 200, 200",
-            "refers": "view",
             "tabs": []
         }
     ]
