@@ -1,29 +1,35 @@
-# literals vs variables
+# Variables
+## Literals vs variables
 Graphical objects can show up:
-* **literals**: any text that doesn't start with a dollar sign
+* **literals**: any text that doesn't start with a dollar sign. As any string in JSON, they must also be enclosed with quotes. They are typically used in "text" property of the label controls, or "default" property of other controls.
 ```
-"value" = "this is a literal"
+"this is a literal"
 ```
-* **variables**: start with a dollar sign.
+* **variables**: start with a dollar sign and are enclosed with curly braces and can be nested. As any string in JSON, they must also be enclosed with quotes.
 ```
-"value" = "$documentation"
+"${class}"
+"${view:documentation}"
+"${model:name}"
+"${property:documentation_${model:property:language}}"
 ```
 
-# Associated Archi component
-Variables allow to access information about an Archi component:
-* Variables in graphical objects inside tabs or inside __static__ table lines refer to the view the form has been launch into.
-* Variables in __dynamic__ table lines refer to the corresponding element or the relationship.
+## Use of variables
+Variables can be used in all the controls (label, text, combo, check, table) to access information about the Archi component that the form refers to. The following variables can be used:
+* **${class}** [read only] class of the component
+* **${name}** [read/write] name of the component
+* **${documentation}** [read/write] documentation of the component
+* **${property:xxxxx}** [read/write] property xxxxx of the component
 
-The supported variables are:
-* Read only variables
-  - **$id**: internal id of the Archi component
-  - **$class**: class of the Archi component (node, business function, application process, etc ...)
-  - **$name**: the name of the Archi component
-* Editable variables
-  - **$documentation**: the documentation of the Archi component
-  - **$property:propname**: the property "__propname__" of the Archi component
+## Variables scope
+It is also possible to access information about a parent ofthe Archi component that the form refers by adding the following prefix:
+* **view:** when the Archi component is a graphical object (box or connection), then it is possible to access information about the view containing this graphical object
+* **model:** it is possible to access information about the model that contains the Archi component.
 
-* variable scope
-It is possible to change the scope of a variable:
-* **$view:$var**: force the access to the variable __$var__ of the view even if used in a dynamic table line
-* **$model:$var**: force the access to the variable __$var__ of the model
+## Variables values
+The variables values are set using inforamtion from the coresponding Archi component. Nevertheless, it is possible to change the variable behaviour when reading or writing value. This is usually used in conjunction with Archi properties:
+* **default**: this property allows to set a default value when the corresponding Archi component's inforamation is not set or has got an empty value.
+* **forceDefault**: force the default value, even if the corresponding Archi component's information is set and has gat a non empty value.
+* **whenEmpty**: indicates whet to do when the value to store in the corresponding Archi component is empty:
+  * **ignore**: do not save the Archi property and leave the component untouched: If the Archi property was existing, is keeps its value. If the Archi property did not exist, it is not created.
+  * **create**: creates the Archi property with an empty value
+  * **delete**: If the Archi property was existing, deletes it.
