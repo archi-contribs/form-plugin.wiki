@@ -1,3 +1,4 @@
+# The tabs
 Each form is compound of tabs (at lease one) that will show up the graphical objects.
 
 Each tab might have the following properties (case insensitive):
@@ -6,6 +7,7 @@ Each tab might have the following properties (case insensitive):
 * **tooltip** [string]: text shown up when you hover the object with your mouse
 * **objects** [array]: list of the graphical objects to show up
 
+# Example
 For example, the following configuration file will create a 800x400 form called "Form test" that has got two tabs:
 - the first one called "General" and yellow colored
 - the second one called "Hardware" and cyan colored
