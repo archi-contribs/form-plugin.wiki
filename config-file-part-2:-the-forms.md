@@ -23,6 +23,9 @@ Each form can be parameterized using the following properties (case insensitive)
 * **whenEmpty**: [string] default behaviour when the plugin is required to same an ampty value into a variable (please refer to ["config file part 6: the variables"](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-:-the-variables) for more details)
 * **tabs** [array]: list of the tabs to create. At least, one tab must be created (please refer to ["config file part 3: the tabs"](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-3:-the-tabs) for more details)
 
+# The Archi's component refered by the form
+Please note that the form always refer to an Archi component (the whole model, a view, an element or a relationship). By default, all the variables used in the form will refer to this component (please refer to ["config file part 6: the variables"](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-:-the-variables) for more details)
+
 # Example
 As an example, the following file creates two empty forms with the same name. The first one will apply to the view where the right-click took place, and the second one will apply to the selected objects in theview (if any):
 
