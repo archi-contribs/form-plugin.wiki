@@ -1,3 +1,4 @@
+# The tables
 In addition to simple graphical objects, tabs can also contain tables.
 
 In addition of the standard properties, the table object must have the following:
