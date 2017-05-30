@@ -1,4 +1,4 @@
-# the controls
+# The controls
 Each tab contains graphical objects (at lease one) that will allow to show up (and possibly) update Archi properties.
 
 Each object might have the following properties (case insensitive):
