@@ -15,3 +15,69 @@ The filters are compound of:
 * **genre** [string] Spécify how to combine the individual tests. Can be one of:
   * **OR** the test is positive if at lease one of the individual tests is positive
   * **AND** the test is positive if all the individual tests are positive
+
+# Examples
+the following filter may be used to retreive all the Archi elements (but not the relationships):
+```
+"filter": {
+    "genre": "OR",
+    "tests": [
+        { "attribute": "${class}", "operation": "iequals", "value": "Capability" },
+        { "attribute": "${class}", "operation": "iequals", "value": "CourseOfAction" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Resource" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Product" },
+        { "attribute": "${class}", "operation": "matches", "value": "Business.*" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Contract" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Representation" },
+        { "attribute": "${class}", "operation": "iequals", "value": "DataObject" },
+        { "attribute": "${class}", "operation": "matches", "value": "Application.*" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Artifact" },
+        { "attribute": "${class}", "operation": "matches", "value": "Technology.*" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Node" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Device" },
+        { "attribute": "${class}", "operation": "iequals", "value": "SystemSoftware" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Path" },
+        { "attribute": "${class}", "operation": "iequals", "value": "CommunicationNetwork" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Material" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Equipment" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Facility" },
+        { "attribute": "${class}", "operation": "iequals", "value": "DistributionNetwork" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Workpackage" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Deliverable" },
+        { "attribute": "${class}", "operation": "iequals", "value": "ImplementationEvent" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Plateau" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Gap" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Stakeholder" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Driver" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Assessment" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Goal" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Outcome" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Principle" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Requirement" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Constraint" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Meaning" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Value" },
+        { "attribute": "${class}", "operation": "iequals", "value": "Location" }
+    ]
+}
+```
+
+The following filter may be used to retreive all the relationships:
+```
+"filter": {
+    "tests": [
+        { "attribute": "${class}", "operation": "matches", "value": ".*Relationship" }
+    ]
+}
+```
+
+The following filter may be used to retreive all the nodes that have got a non null name:
+```
+"filter": {
+    "genre": "AND",
+    "tests": [
+        { "attribute": "${class}", "operation": "equals", "value": "Node" },
+        { "attribute": "${name}", "operation": "matches", "value": ".+" }
+    ]
+}
+```
