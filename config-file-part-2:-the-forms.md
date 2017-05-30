@@ -1,4 +1,10 @@
-The configuration file starts with a "org.archicontribs.form" array that describe the forms to create. Each form can be parameterized using the following properties (case insensitive):
+# File content
+The configuration file contains a JSON object (so begins and ends with curly braces) that contain (case insensitive):
+* **version**: [integer] must be 2 
+* **org.archicontribs.form**: [array] contains one JSON Object per form to create
+
+# The forms
+Each form can be parameterized using the following properties (case insensitive):
 * **Name** [string]: name of the form. This property is mandatory and can include variables.
 * **width** [integer]: width (in pixels) of the form window (default: 850)
 * **height** [integer]: height (in pixels) of the form window (default: 600)
@@ -16,6 +22,7 @@ The configuration file starts with a "org.archicontribs.form" array that describ
 * **filter** [array]: allow to filter the objects the form applies to
 * **tabs** [array]: list of the tabs to create (at least, one tab must be created)
 
+# Example
 As an example, the following file creates two empty forms with the same name. The first one will apply to the selected objects in the view (if any), and the second one will apply to the view itself:
 ```json
 {
