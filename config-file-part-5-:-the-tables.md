@@ -24,8 +24,8 @@ In addition to the standard properties, one must define the table columns:
 ## Table lines
 After having defined columns, one must define the lines:
 * **lines** [array]: describe the table lines:
-  * **generate** [boolean]: must be yes or no.
   * **cells** [array]: this property must contain one literal or variable per column (please refer to [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables)). If the corresponding column contains a label, then the literal or variable content is set as the label's "text" property. In case of a text, combo or check control, then the variable is set to the control's variable property.
+  * **generate** [boolean]: must be yes or no.
     * When the **generate** property is set to **no**, then a single line is created and the variables refer to the form's selected object.
     * when the **genereate** property is set to **yes**, then one line is generated per child of the form's selected object.
 
