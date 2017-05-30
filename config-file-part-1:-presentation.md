@@ -5,9 +5,14 @@ The plugin uses a configuration file that describes its behaviour. This configur
 
 
 # File content
-The **org.archicontribs.form.conf** is a **JSON** file that fully describes the behaviour of the plugin.
+The **org.archicontribs.form.conf** is a **JSON** file and therefore must comply with the JSON syntax:
+* Data is in name/value pairs
+* Data is separated by commas
+* Curly braces hold objects
+* Square brackets hold arrays
 
-It can be validated against the following schema:
+# File content validation
+The librairy used to parse the configuration filedoes not allow to always retreive the line numbers that hold errors. To help find errors, it is possible to use online JSON validators providing your JSON file and the following schema:
 ```json
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
