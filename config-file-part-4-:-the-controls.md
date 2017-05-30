@@ -19,6 +19,12 @@ Each object might have the following properties (case insensitive):
 * **text** [string]: (for label controls only)literal string to print in the control
 * **values** [array]: list of valid values for combo and check objects.
 * **variable** [string] (for text, combo and check controls) variable to link to to the object (cf. [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables)
+* **default** [string] (in conjunction with "variable" only) specifies the default value if the variable has got an empty value (cf. [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables)
+* **forceDefault** [boolean] (in conjunction with "variable" only) forces the default value even if the variable is not empty (cf. [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables)
+* **whenempty** [string] (in conjunction with "variable" only) specifies what to do when savingthe variable value back to the Archi component, if the variable is empty. It is usually used when the variable is an Archi property (cf. [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables). It may be one of:
+  * **ignore**: do not save the Archi property and leave the component untouched: If the Archi property was existing, is keeps its value. If the Archi property did not exist, it is not created.
+  * **create**: creates the Archi property with an empty value
+  * **delete**: If the Archi property was existing, deletes it.
 
 # Example
 The following file fills the tabs with label, text and combo controls:
