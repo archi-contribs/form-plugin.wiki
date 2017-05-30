@@ -20,7 +20,7 @@ Each form can be parameterized using the following properties (case insensitive)
   * **view**: the form refers to the view itself. In this case, only one menu entry is shown per form even if several objects are selected in the view.
   * **model**: the form refers to the model. In this case, only one menu entry is shown per form even if several objects are selected in the view.
 * **filter** [array]: allow to filter the objects the form applies to
-* **whenEmpty**: [string] default behaviour when the plugin is required to same an ampty value into a variable (please refer to ["config file part 8: whenEmpty tag"](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-8:-whenEmpty-tag) for more details)
+* **whenEmpty**: [string] default behaviour when the plugin is required to same an ampty value into a variable (please refer to ["config file part 8: whenEmpty tag"](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6:-the-variables) for more details)
 * **tabs** [array]: list of the tabs to create. At least, one tab must be created (please refer to ["config file part 3: the tabs"](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-3:-the-tabs) for more details)
 
 # Example
