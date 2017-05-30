@@ -15,12 +15,13 @@ Each object might have the following properties (case insensitive):
 * **background** [string]: color of the object backgroung in RGB comma separated format (default: "240, 240, 240")
 * **foreground** [string]: color of the text color in the object in RGB comma separated format (default: "0, 0, 0")
 * **tooltip** [string]: text shown up when you hover the object with your mouse (default is no tooltip if regexp is not specified, default to the regexp if specified)
-* **regexp** [string]: (for text fields only) allow to specify a regexp that will change the foreground color of the text: red if the regexp is not matched, green if the regexp is matched.
-* **value** [string]: literal string or variable to link to to the object (cf. [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables)
+* **regexp** [string]: (for text controls only) allow to specify a regexp that will change the foreground color of the text: red if the regexp is not matched, green if the regexp is matched.
+* **text** [string]: (for label controls only)literal string to print in the control
 * **values** [array]: list of valid values for combo and check objects.
+* **variable** [string] (for text, combo and check controls) variable to link to to the object (cf. [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables)
 
 # Example
-The following file fills the tabs with the specified controls:
+The following file fills the tabs with label, text and combo controls:
 ```json
 {
     "version": 2,
