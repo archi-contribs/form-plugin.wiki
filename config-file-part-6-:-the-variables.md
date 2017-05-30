@@ -12,6 +12,11 @@ Graphical objects can show up:
 "${model:name}"
 "${property:documentation_${model:property:language}}"
 ```
+* mix
+It is possible to mix literals and variable in read-only controls like labels
+```
+"Test form for ${class} \"${name}\""
+```
 
 ## Use of variables
 Variables can be used in all the controls (label, text, combo, check, table) to access information about the Archi component that the form refers to. The following variables can be used:
