@@ -1,7 +1,7 @@
 # The controls
-Each tab contains graphical objects (at lease one) that will allow to show up (and possibly) update Archi properties.
+Each tab contains controls (at lease one) that will allow to show up (and possibly) update Archi properties.
 
-Each object might have the following properties (case insensitive):
+Each control might have the following properties (case insensitive):
 * **class** [string]: class of the graphical object (mandatory). It must be one of:
   * **label**: read only text string
   * **text**: update-able text string
@@ -12,7 +12,7 @@ Each object might have the following properties (case insensitive):
 * **y** [integer]: vertical position, in pixels, of the graphical (0 is top)
 * **width** [integer]: width (in pixels) of the form window (default: calculated from the content)
 * **height** [integer]: height (in pixels) of the form window (default: calculated from the content)
-* **background** [string]: color of the object backgroung in RGB comma separated format (default: "240, 240, 240")
+* **background** [string]: color of the object background in RGB comma separated format (default: "240, 240, 240")
 * **foreground** [string]: color of the text color in the object in RGB comma separated format (default: "0, 0, 0")
 * **tooltip** [string]: text shown up when you hover the object with your mouse (default is no tooltip if regexp is not specified, default to the regexp if specified)
 * **regexp** [string]: (for text controls only) allow to specify a regexp that will change the foreground color of the text: red if the regexp is not matched, green if the regexp is matched.
@@ -21,7 +21,7 @@ Each object might have the following properties (case insensitive):
 * **variable** [string] (for text, combo and check controls) variable to link to to the object (cf. [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables)
 * **default** [string] (in conjunction with "variable" only) specifies the default value if the variable has got an empty value (cf. [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables)
 * **forceDefault** [boolean] (in conjunction with "variable" only) forces the default value even if the variable is not empty (cf. [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables)
-* **whenempty** [string] (in conjunction with "variable" only) specifies what to do when savingthe variable value back to the Archi component, if the variable is empty. It is usually used when the variable is an Archi property (cf. [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables). It may be one of:
+* **whenempty** [string] (in conjunction with "variable" only) specifies what to do when saving the variable value back to the Archi component, if the variable is empty. It is usually used when the variable is an Archi property (cf. [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables). It may be one of:
   * **ignore**: do not save the Archi property and leave the component untouched: If the Archi property was existing, is keeps its value. If the Archi property did not exist, it is not created.
   * **create**: creates the Archi property with an empty value
   * **delete**: If the Archi property was existing, deletes it.
