@@ -5,19 +5,19 @@ Filters can be used at two locations:
 
 The filters are compound of:
 * **tests** [array] array of individual tests
-  * **attribute** [string] and literral, variable or mix
+  * **attribute** [string] and literal, variable or mix
   * **value** [string] value to compare the attribute with, using the following operation.
   * **operation** [string] operation to be done on the attribute. Can be one of:
     * **exists** checks if the attribute exists (usually used in conjunction with Archi properties)
-    * **equals** compares the attribute to its value (case sentitive)
-    * **iequals** compares the attribute to its value (case insentitive) 
+    * **equals** compares the attribute to its value (case sensitive)
+    * **iequals** compares the attribute to its value (case insensitive) 
     * **matches** checks if the attribute matches the regexp given as value
-* **genre** [string] Spécify how to combine the individual tests. Can be one of:
+* **genre** [string] Specify how to combine the individual tests. Can be one of:
   * **OR** the test is positive if at lease one of the individual tests is positive
   * **AND** the test is positive if all the individual tests are positive
 
 # Examples
-the following filter may be used to retreive all the Archi elements (but not the relationships):
+the following filter may be used to retrieve all the Archi elements (but not the relationships):
 ```
 "filter": {
     "genre": "OR",
@@ -62,7 +62,7 @@ the following filter may be used to retreive all the Archi elements (but not the
 }
 ```
 
-The following filter may be used to retreive all the relationships:
+The following filter may be used to retrieve all the relationships:
 ```
 "filter": {
     "tests": [
@@ -71,7 +71,7 @@ The following filter may be used to retreive all the relationships:
 }
 ```
 
-The following filter may be used to retreive all the nodes that have got a non null name:
+The following filter may be used to retrieve all the nodes that have got a non null name:
 ```
 "filter": {
     "genre": "AND",
