@@ -8,7 +8,7 @@ For simple object, just provide the following properties (case insensitive):
   - **boolean**
   - **numeric**
   - **formula**
-* **excelDefault** [string]: specifies what to do if the value to export to Excell is null (case of a property that has not been created for example). Must be one of:
+* **excelDefault** [string]: specifies what to do if the value to export to Excel is null (case of a property that has not been created for example). Must be one of:
    - **blank**: the cell will be blanked
    - **zero**: the cell will contain a 0 in numeric cells, an empty string in string and formula cells and false in boolean cells
 
@@ -22,7 +22,7 @@ and the following property must be provided in the "column" sections:
   - **boolean**
   - **numeric**
   - **formula**
-* **excelDefault** [string]: specifies what to do if the value to export to Excell is null (case of a property that has not been created for example). Must be one of:
+* **excelDefault** [string]: specifies what to do if the value to export to Excel is null (case of a property that has not been created for example). Must be one of:
    - **blank**: the cell will be blanked
    - **zero**: the cell will contain a 0 in numeric cells, an empty string in string and formula cells and false in boolean cells
 
