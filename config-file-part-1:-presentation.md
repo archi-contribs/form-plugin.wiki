@@ -1,18 +1,18 @@
 # Configuration file name and localisation
-The plugin uses a configuration file that describes its behaviour. This configuration file name and location is actually hardcoded. It is called **org.archicontribs.form.conf** and should be located in the following foder : 
-* Archi's **plugins** folder, next to the jar file when Archi is ran from its exe file
-* the Eclipse **workspace** when Archi is ran from Eclipse
+The plugin uses configuration files that describes its behaviour.
+![preferencepage-behaviour](https://user-images.githubusercontent.com/9281982/27256339-cc3c6daa-53b1-11e7-85ed-8320532cad8f.png)
 
+The plugin can manage several configuration files, and each configuration file can describe several forms. So it is up to you to put all your forms in a single file or split the forms in several configuration files.
 
 # File content
-The **org.archicontribs.form.conf** is a **JSON** file and therefore must comply with the JSON syntax:
+Configuration files are **JSON** files and therefore must comply with the JSON syntax:
 * Data is in name/value pairs
 * Data is separated by commas
 * Curly braces hold objects
 * Square brackets hold arrays
 
 # File content validation
-The librairy used to parse the configuration filedoes not allow to always retreive the line numbers that hold errors. To help find errors, it is possible to use online JSON validators providing your JSON file and the following schema:
+The lib used to parse the configuration file does not always allow to retrieve the line numbers that hold errors. To help find errors, it is possible to use online JSON validators providing your JSON file and the following schema:
 ```json
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
