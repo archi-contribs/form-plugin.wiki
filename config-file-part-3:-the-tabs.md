@@ -3,7 +3,7 @@ Each form is compound of tabs (at lease one) that will show up the graphical obj
 
 Each tab might have the following properties (case insensitive):
 * **name** [string]: name of the tab (default: "(no name)")
-* **background** [string]: color of the form window backgroung in RGB comma separated format (default: "240, 240, 240")
+* **background** [string]: color of the form window background in RGB comma separated format (default: "240, 240, 240")
 * **controls** [array]: list of the graphical objects to show up
 
 # Example
