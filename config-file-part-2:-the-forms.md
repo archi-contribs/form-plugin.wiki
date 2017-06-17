@@ -1,5 +1,5 @@
 # File content
-The configuration file contains a JSON object (so begins and ends with curly braces) that contain (case insensitive):
+Configuration files contain a JSON object (so begins and ends with curly braces) that contain (case insensitive):
 * **version**: [integer] must be 2 
 * **org.archicontribs.form**: [array] contains one JSON Object per form to create
 
@@ -8,7 +8,7 @@ Each form can be parameterized using the following properties (case insensitive)
 * **Name** [string]: name of the form. This property is mandatory and can include variables.
 * **width** [integer]: width (in pixels) of the form window (default: 850)
 * **height** [integer]: height (in pixels) of the form window (default: 600)
-* **background** [string]: color of the form window backgroung in RGB comma separated format (default: "240, 240, 240")
+* **background** [string]: color of the form window background in RGB comma separated format (default: "240, 240, 240")
 * **spacing** [integer]: space in pixels between the form border and the graphical objects in the form window (default: 4)
 * **buttonWidth** [integer]: width of the Ok, Cancel and Export buttons (default: 90)
 * **buttonHeight** [integer]: height of the Ok, Cancel and Export buttons (default: 25)
@@ -20,14 +20,14 @@ Each form can be parameterized using the following properties (case insensitive)
   * **view**: the form refers to the view itself. In this case, only one menu entry is shown per form even if several objects are selected in the view.
   * **model**: the form refers to the model. In this case, only one menu entry is shown per form even if several objects are selected in the view.
 * **filter** [array]: allow to filter the objects the form applies to (please refer to ["config file part 8: filters"](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-8-:-filters) for more details)
-* **whenEmpty**: [string] default behaviour when the plugin is required to same an ampty value into a variable (please refer to ["config file part 6: the variables"](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-:-the-variables) for more details)
+* **whenEmpty**: [string] default behaviour when the plugin is required to same an empty value into a variable (please refer to ["config file part 6: the variables"](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-:-the-variables) for more details)
 * **tabs** [array]: list of the tabs to create. At least, one tab must be created (please refer to ["config file part 3: the tabs"](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-3:-the-tabs) for more details)
 
-# The Archi's component refered by the form
+# The Archi's component referred by the form
 Please note that the form always refer to an Archi component (the whole model, a view, an element or a relationship). By default, all the variables used in the form will refer to this component (please refer to ["config file part 6: the variables"](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-:-the-variables) for more details)
 
 # Example
-As an example, the following file creates two empty forms with the same name. The first one will apply to the view where the right-click took place, and the second one will apply to the selected objects in theview (if any):
+As an example, the following file creates two empty forms with the same name. The first one will apply to the view where the right-click took place, and the second one will apply to the selected objects in the view (if any):
 
 ```json
 {
