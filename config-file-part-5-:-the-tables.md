@@ -1,10 +1,10 @@
 # The tables
-In addition to simple graphical objects, tabs can also contain tables which can organise controls in rows and columns. The standard properties may be defined:
+In addition to simple controls, tabs can also contain tables which can organize controls in rows and columns. The standard properties may be defined:
 * **x** [integer]: horizontal position, in pixels, of the table (0 is left)
 * **y** [integer]: vertical position, in pixels, of the table (0 is top)
 * **width** [integer]: width (in pixels) of the table (default: calculated from the content)
 * **height** [integer]: height (in pixels) of the table (default: calculated from the content)
-* **background** [string]: color of the object backgroung in RGB comma separated format (default: "240, 240, 240")
+* **background** [string]: color of the object background in RGB comma separated format (default: "240, 240, 240")
 * **foreground** [string]: color of the text color in the object in RGB comma separated format (default: "0, 0, 0")
 * **tooltip** [string]: text shown up when you hover the object with your mouse
 
@@ -19,7 +19,7 @@ In addition to the standard properties, one must define the table columns:
   * **values** [array]: list of valid values for combo and check controls.
   * **variable** [string] (for text, combo and check controls) variable to link to the object (please refer to [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables)
   * **default** [string] (in conjunction with the "variable" property only) defines the default value of the variable
-  * **whenEmpty** [string] (in conjunction with the "variable" property only) defines what to do during the "save" operation when the value is empty (please refer to [config file part 8 : whenEmpty](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-8-%3A-whenEmpty)
+  * **whenEmpty** [string] (in conjunction with the "variable" property only) defines what to do during the "save" operation when the value is empty.
 
 ## Table lines
 After having defined columns, one must define the lines:
@@ -27,11 +27,11 @@ After having defined columns, one must define the lines:
   * **cells** [array]: this property must contain one literal or variable per column (please refer to [config file part 6 : the variables](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-6-%3A-the-variables)). If the corresponding column contains a label, then the literal or variable content is set as the label's "text" property. In case of a text, combo or check control, then the variable is set to the control's variable property.
   * **generate** [boolean]: must be yes or no.
     * When the **generate** property is set to **no**, then a single line is created and the variables refer to the form's selected object.
-    * when the **genereate** property is set to **yes**, then one line is generated per child of the form's selected object.
+    * when the **generate** property is set to **yes**, then one line is generated per child of the form's selected object.
   * **filter** {JSON object} (used with generated lines only) allow to restrict the list of children to add in the table (please refer to [config file part 9 : filters](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-9-%3A-filters))
 
 # Example
-In the following example whi supposes the form refers to a view, the table will contain one line per element in the view:
+In the following example we supposes the form refers to a view, the table will contain one line per element in the view:
 ```json
 {
     "class": "table",
