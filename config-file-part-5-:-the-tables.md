@@ -28,7 +28,7 @@ After having defined columns, one must define the lines:
   * **generate** [boolean]: must be yes or no.
     * When the **generate** property is set to **no**, then a single line is created and the variables refer to the form's selected object.
     * when the **generate** property is set to **yes**, then one line is generated per child of the form's selected object.
-  * **filter** {JSON object} (used with generated lines only) allow to restrict the list of children to add in the table (please refer to [config file part 9 : filters](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-9-%3A-filters))
+  * **filter** {JSON object} (used with generated lines only) allow to restrict the list of children to add in the table (please refer to [config file part 8 : filters](https://github.com/archi-contribs/form-plugin/wiki/config-file-part-8-%3A-filters))
 
 # Example
 In the following example we supposes the form refers to a view, the table will contain one line per element in the view:
