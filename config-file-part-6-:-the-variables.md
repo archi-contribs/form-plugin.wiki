@@ -29,6 +29,8 @@ Variables can be used in all the controls (label, text, combo, check, table) to 
 It is also possible to access information about a parent of the Archi component that the form refers by adding the following prefix:
 * **view:** when the Archi component is a graphical object (box or connection), then it is possible to access information about the view containing this graphical object
 * **model:** it is possible to access information about the model that contains the Archi component.
+* **source:** it is possible to refer to the source of a relationship
+* **target:** or to its target
 
 ## Variables values
 The variables values are set using information from the corresponding Archi component. Nevertheless, it is possible to change the variable behaviour when reading or writing value. This is usually used in conjunction with Archi properties:
