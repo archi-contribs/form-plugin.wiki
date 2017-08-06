@@ -10,7 +10,9 @@ The filters are compound of:
   * **operation** [string] operation to be done on the attribute. Can be one of:
     * **exists** checks if the attribute exists (usually used in conjunction with Archi properties)
     * **equals** compares the attribute to its value (case sensitive)
-    * **iequals** compares the attribute to its value (case insensitive) 
+    * **iequals** compares the attribute to its value (case insensitive)
+    * **in** compare the attribute to every comma separated value (case sensitive)
+    * **iin** compare the attribute to every comma separated value (case insensitive)
     * **matches** checks if the attribute matches the regexp given as value
 * **genre** [string] Specify how to combine the individual tests. Can be one of:
   * **OR** the test is positive if at lease one of the individual tests is positive
@@ -71,13 +73,14 @@ The following filter may be used to retrieve all the relationships:
 }
 ```
 
-The following filter may be used to retrieve all the nodes that have got a non null name:
+The following filter may be used to retrieve all the assignment and realization relationships that source a device or a node and that target a system software or an application component:
 ```
 "filter": {
     "genre": "AND",
     "tests": [
-        { "attribute": "${class}", "operation": "equals", "value": "Node" },
-        { "attribute": "${name}", "operation": "matches", "value": ".+" }
+       { "attribute": "${class}",        "operation": "in", "value": "AssignmentRelationship,RealizationRelationship" },
+       { "attribute": "${source:class}", "operation": "in", "value": "Device,Node" },
+       { "attribute": "${target:class}", "operation": "in", "value": "SystemSoftware,ApplicationComponent" }
     ]
 }
 ```
