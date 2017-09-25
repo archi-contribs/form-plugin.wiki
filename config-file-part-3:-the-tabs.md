@@ -13,33 +13,31 @@ The following file creates a form that applies to the view where the right-click
 * the third one called "Relationships in the view"
 ```json
 {
-    "org.archicontribs.form": [
-        {
-            "name": "Form test for ${class} \"${name}\"",
-	    "refers": "view",
-            "width": 900,
-            "height": 400,
-            "spacing": 4,
-            "background": "250, 250, 250",
-            "whenEmpty": "ignore",
-            "tabs": [
-                {
-                    "name": "View information",
-                    "background": "225, 225, 225",
-                    "controls": []
-                },
-                {
-                    "name": "Elements in the view",
-                    "background": "200, 200, 200",
-                    "controls": []
-                },
-                {
-                    "name": "Relationships in the view",
-                    "background": "200, 200, 200",
-                    "controls": []
-                }
-            ]
-        }
-    ]
+    "org.archicontribs.form": {
+         "name": "Form test for ${class} \"${name}\"",
+	 "refers": "view",
+         "width": 900,
+         "height": 400,
+         "spacing": 4,
+         "background": "250, 250, 250",
+         "whenEmpty": "ignore",
+         "tabs": [
+            {
+                 "name": "View information",
+                 "background": "225, 225, 225",
+                 "controls": []
+             },
+             {
+                 "name": "Elements in the view",
+                 "background": "200, 200, 200",
+                 "controls": []
+             },
+             {
+                 "name": "Relationships in the view",
+                 "background": "200, 200, 200",
+                 "controls": []
+             }
+         ]
+     }
 }
 ```
