@@ -1,7 +1,7 @@
 # File content
 Configuration files contain a JSON object (so begins and ends with curly braces) that contain (case insensitive):
 * **version**: [integer] must be 2 
-* **org.archicontribs.form**: [array] contains one JSON Object per form to create
+* **org.archicontribs.form**: [object] contains the form to create
 
 # The forms
 Each form can be parameterized using the following properties (case insensitive):
