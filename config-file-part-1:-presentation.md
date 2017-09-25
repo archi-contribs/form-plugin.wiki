@@ -4,7 +4,7 @@ The plugin uses configuration files that describes its behaviour.
 
 The plugin can manage several configuration files, and each configuration file can describe several forms. So it is up to you to put all your forms in a single file or split the forms in several configuration files.
 
-the files can be edited using a graphical editor that shows up in real time the changes of the form properties:
+The configuration files can be edited using a graphical editor that shows up in real time the changes of the form properties:
 ![graphical editor](https://user-images.githubusercontent.com/9281982/30831850-50ebf864-a249-11e7-9965-69b0b39c67f8.png)
 
 # File content
