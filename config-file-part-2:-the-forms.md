@@ -32,26 +32,15 @@ As an example, the following file creates two empty forms with the same name. Th
 ```json
 {
     "version": 2,
-    "org.archicontribs.form": [
-        {
-            "name": "Form test for ${class) \"${name}\"",
-            "width": 900,
-            "height": 400,
-            "spacing": 4,
-            "background": "250, 250, 250",
-            "refers": "view",
-            "whenEmpty": "ignore",
-            "tabs": []
-        },
-        {
-            "name": "Form test for ${class) \"${name}\"",
-            "width": 800,
-            "height": 600,
-            "spacing": 4,
-            "background": "255, 255, 255",
-            "refers": "selected",
-            "tabs": []
-        }
-    ]
+    "org.archicontribs.form": {
+         "name": "Form test for ${class) \"${name}\"",
+         "width": 900,
+         "height": 400,
+         "spacing": 4,
+         "background": "250, 250, 250",
+         "refers": "view",
+         "whenEmpty": "ignore",
+         "tabs": []
+     }
 }
 ```
