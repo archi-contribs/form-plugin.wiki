@@ -31,7 +31,7 @@ The following file fills the tabs with label, text and combo controls:
 ```json
 {
     "version": 2,
-    "org.archicontribs.form": [
+    "org.archicontribs.form":
         {
             "name": "Form test for ${class} \"${name}\"",
             "refers": "view",
@@ -223,6 +223,5 @@ The following file fills the tabs with label, text and combo controls:
                 }
             ]
         }
-    ]
 }
 ```
