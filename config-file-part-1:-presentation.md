@@ -1,11 +1,14 @@
 # Configuration file name and localisation
 The plugin uses configuration files that describes its behaviour.
-![preferencepage-behaviour](https://user-images.githubusercontent.com/9281982/27256339-cc3c6daa-53b1-11e7-85ed-8320532cad8f.png)
+![form plugin preferences](https://user-images.githubusercontent.com/9281982/30831847-4d9306c6-a249-11e7-9ff2-23d190eab192.png)
 
 The plugin can manage several configuration files, and each configuration file can describe several forms. So it is up to you to put all your forms in a single file or split the forms in several configuration files.
 
+the files can be edited using a graphical editor that shows up in real time the changes of the form properties:
+![graphical editor](https://user-images.githubusercontent.com/9281982/30831850-50ebf864-a249-11e7-9965-69b0b39c67f8.png)
+
 # File content
-Configuration files are **JSON** files and therefore must comply with the JSON syntax:
+Alternatively, configuration files can be edited manually. They are **JSON** files and therefore must comply with the JSON syntax:
 * Data is in name/value pairs
 * Data is separated by commas
 * Curly braces hold objects
