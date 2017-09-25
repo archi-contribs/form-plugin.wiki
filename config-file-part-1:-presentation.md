@@ -404,7 +404,7 @@ The lib used to parse the configuration file does not always allow to retrieve t
           "name"
         ]
       },
-      "type": "array"
+      "type": "object"
     }
   },
   "required": [
